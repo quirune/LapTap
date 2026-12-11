@@ -2,7 +2,7 @@
 
 **陸上練習の計測を、画面の大きなタップ領域で操作するストップウォッチPWA。**
 
-[アプリを開く](https://lap-tap.vercel.app) · [日本語で使い方を見る](#日本語ガイド)
+[アプリを開く](https://quirune.github.io/LapTap/) · [日本語で使い方を見る](#日本語ガイド)
 
 LapTap is a simple Progressive Web App stopwatch designed for track and field training. It prioritizes fast, reliable operation without requiring the athlete or timekeeper to look closely at the screen.
 
@@ -72,7 +72,7 @@ The newest lap is shown at the top of the list. While the stopwatch is running, 
 ### Setup
 
 ```bash
-git clone https://github.com/yumikomase2652-tech/LapTap.git
+git clone https://github.com/quirune/LapTap.git
 cd LapTap
 npm install
 npm run dev
@@ -105,6 +105,10 @@ Preview the production build locally:
 npm run preview
 ```
 
+## GitHub Pages
+
+The GitHub Actions workflow builds the app and deploys `dist/` to GitHub Pages. In Settings → Pages, select GitHub Actions as the source. The Pages URL is https://quirune.github.io/LapTap/ once deployed.
+
 ## PWA Support
 
 LapTap uses `vite-plugin-pwa` to generate its web app manifest and service worker.
@@ -115,7 +119,7 @@ LapTap uses `vite-plugin-pwa` to generate its web app manifest and service worke
 - Automatic service worker updates
 - Core application assets cached for offline use
 
-For the best experience, install LapTap on a mobile device and launch it from the home screen.
+For the best experience, install LapTap on a mobile device and launch it from the home screen. On iPhone or iPad, open the app in Safari and choose Share → Add to Home Screen.
 
 ## 日本語ガイド
 
