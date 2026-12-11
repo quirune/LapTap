@@ -8,6 +8,10 @@
 
 LapTap minimizes the need to look at a screen while timing athletes. Large touch areas replace small stopwatch controls, making one-handed operation easier.
 
+## Motivation
+
+While timing athletes during track and field practice, I need to keep my eyes on the runners rather than search for small buttons on a screen. I built LapTap to make starting, stopping and recording laps possible without looking closely at the display.
+
 ## Features
 
 - Tap to start or resume; tap the upper half to stop and the lower half to record a lap while running.
@@ -55,6 +59,10 @@ No CSV export, cloud sync or simultaneous timing of multiple athletes. Offline s
 **走者から目を離さずに操作するための、陸上練習向けストップウォッチ。**
 
 [アプリを開く](https://quirune.github.io/LapTap/)
+
+### 開発のきっかけ
+
+陸上練習でタイムを取るとき、走者を見ているためスマートフォンの画面を見続けることができません。画面を見なくても計測を操作できるように、LapTapを制作しました。
 
 ### 特徴・使い方
 
