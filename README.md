@@ -1,152 +1,77 @@
 # LapTap
 
-**陸上練習の計測を、画面の大きなタップ領域で操作するストップウォッチPWA。**
+**A tap-based stopwatch for track and field training.**
 
-[アプリを開く](https://quirune.github.io/LapTap/) · [日本語で使い方を見る](#日本語ガイド)
+[Open app](https://quirune.github.io/LapTap/) · [日本語](#日本語)
 
-LapTap is a simple Progressive Web App stopwatch designed for track and field training. It prioritizes fast, reliable operation without requiring the athlete or timekeeper to look closely at the screen.
+## Overview
 
-The entire screen acts as a large touch target, making it easy to start, stop, and record laps with one hand.
+LapTap minimizes the need to look at a screen while timing athletes. Large touch areas replace small stopwatch controls, making one-handed operation easier.
 
 ## Features
 
-- Full-screen tap to start
-- Tap the upper half to stop
-- Tap the lower half to record a lap
-- Large, mobile-first stopwatch display
-- Total and split time for every lap
-- Latest lap displayed first
-- Unlimited laps within a session
-- Scrollable lap history while stopped
-- Recent session persistence with `localStorage`
-- Installable PWA with offline support
-- Portrait-oriented dark interface optimized for mobile devices
-- Accurate timing based on `performance.now()`
-- Display updates driven by `requestAnimationFrame`
+- Tap to start or resume; tap the upper half to stop and the lower half to record a lap while running.
+- Large stopwatch display with cumulative and split times.
+- Newest-first lap history, scrollable while stopped.
+- Local persistence of the latest result.
+- Installable PWA with offline asset caching.
 
-## Controls
+## Usage
 
-### While Stopped
+| State | Action | Result |
+| --- | --- | --- |
+| Stopped | Tap outside the lap panel and RESET | Start or resume |
+| Running | Tap upper half | Stop |
+| Running | Tap lower half | Record lap |
+| Stopped | Scroll lap history | Review laps |
+| Stopped | Tap RESET | Clear current result |
 
-| Action | Result |
-| --- | --- |
-| Tap anywhere outside the lap history or RESET button | Start or resume the stopwatch |
-| Scroll the lap history | Review recorded laps |
-| Tap `RESET` | Clear the current time and lap history |
+On iPhone or iPad, open the app in Safari and select Share → Add to Home Screen.
 
-### While Running
+## Implementation
 
-| Action | Result |
-| --- | --- |
-| Tap the upper half of the screen | Stop the stopwatch |
-| Tap the lower half of the screen | Record a lap |
+React, TypeScript, Vite, CSS, vite-plugin-pwa and Web Storage API. Timing uses `performance.now()` independently of rendering; `requestAnimationFrame` updates the display. A 300 ms lap-input lock after starting reduces accidental input. Recent sessions are stored locally, but there is no dedicated session browser.
 
-Lap input is disabled for the first 300 milliseconds after starting to help prevent accidental laps.
-
-## Lap Data
-
-Each recorded lap includes:
-
-- **Lap**: Sequential lap number
-- **Total**: Elapsed time since the stopwatch started
-- **Split**: Time elapsed since the previous lap
-
-The newest lap is shown at the top of the list. While the stopwatch is running, scrolling is disabled so tap input always takes priority. After stopping, the lap history becomes scrollable.
-
-## Tech Stack
-
-- [React](https://react.dev/)
-- [TypeScript](https://www.typescriptlang.org/)
-- [Vite](https://vite.dev/)
-- [vite-plugin-pwa](https://vite-pwa-org.netlify.app/)
-- CSS
-- Web Storage API
-
-## Local Development
-
-### Requirements
-
-- Node.js
-- npm
-
-### Setup
+## Development
 
 ```bash
 git clone https://github.com/quirune/LapTap.git
 cd LapTap
-npm install
+npm ci
 npm run dev
-```
-
-Open the local URL shown by Vite in a browser.
-
-### Available Commands
-
-```bash
-npm run dev      # Start the development server
-npm run lint     # Run ESLint
-npm run build    # Create a production build
-npm run preview  # Preview the production build locally
-```
-
-## Production Build
-
-Create an optimized production build:
-
-```bash
 npm run build
 ```
 
-The generated files are written to the `dist/` directory.
+GitHub Actions builds and deploys `dist/` to GitHub Pages, with an npm security audit before deployment.
 
-Preview the production build locally:
+## Limitations
 
-```bash
-npm run preview
-```
+No CSV export, cloud sync or simultaneous timing of multiple athletes. Offline support depends on successful service-worker installation; device-specific verification is not documented.
 
-## GitHub Pages
+---
 
-The GitHub Actions workflow builds the app and deploys `dist/` to GitHub Pages. In Settings → Pages, select GitHub Actions as the source. The Pages URL is https://quirune.github.io/LapTap/ once deployed.
+## 日本語
 
-## PWA Support
+**走者から目を離さずに操作するための、陸上練習向けストップウォッチ。**
 
-LapTap uses `vite-plugin-pwa` to generate its web app manifest and service worker.
+[アプリを開く](https://quirune.github.io/LapTap/)
 
-- Installable from supported mobile and desktop browsers
-- Standalone display mode
-- Portrait orientation
-- Automatic service worker updates
-- Core application assets cached for offline use
+### 特徴・使い方
 
-For the best experience, install LapTap on a mobile device and launch it from the home screen. On iPhone or iPad, open the app in Safari and choose Share → Add to Home Screen.
+- 停止中はラップ欄・RESET以外をタップして開始・再開。
+- 計測中は上半分で停止、下半分でラップ記録。
+- 累計時間・区間タイムを新しい順に表示。停止中は履歴をスクロール可能。
+- 最新の計測結果を端末内に保存。
+- PWA対応。Safariの共有メニューからホーム画面に追加可能。
 
-## 日本語ガイド
+### 技術・設計
 
-### 解決したい課題
+React・TypeScript・Viteを使用。`performance.now()`で経過時間を計算し、`requestAnimationFrame`で表示を更新します。開始後300msのラップ入力制限で誤操作を抑制します。
 
-陸上練習で走者を見ながら計測するとき、細かいボタンを探す負担を減らすためのUIです。停止中は画面をタップして開始し、計測中は上半分で停止、下半分でラップを記録します。
+### 制限
 
-### 実装の見どころ
-
-- `performance.now()`で経過時間を計算し、`requestAnimationFrame`で表示を更新。
-- 計測中の値をrefで保持し、タップ時のラップ計算に利用。
-- 開始直後300msのラップ入力を無効にし、誤操作を抑制。
-- 停止後の結果をlocalStorageに保存。過去セッションの専用閲覧画面は未実装。
-
-### 現在の範囲
-
-個人用の計測ツールです。CSV出力、クラウド同期、複数走者の同時計測は提供していません。オフライン対応はPWA構成によるもので、端末・ブラウザごとの実機検証結果はまだ掲載していません。
-
-## Planned Improvements
-
-- Optional sound and vibration feedback
-- Session history viewer
-- Export lap results as CSV
-- Custom workout and interval presets
-- Improved accessibility options
-- Additional PWA icons and platform-specific install polish
+過去セッション専用の閲覧画面、CSV出力、クラウド同期、複数走者の同時計測は未実装です。端末別のオフライン動作検証結果は未掲載です。
 
 ## License
 
-No open-source license has been selected for this project yet. All rights reserved.
+No open-source license has been selected. All rights reserved.
