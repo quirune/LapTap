@@ -218,7 +218,7 @@ function App() {
           >
             {completedLaps.length === 0 ? (
               <div className="empty">
-                <span>{history.length ? `${history.length} sessions saved` : 'No laps yet'}</span>
+                <span>No laps yet</span>
                 <small>{isRunning ? '下半分をタップでLAP' : '記録したラップをここに表示'}</small>
               </div>
             ) : completedLaps.map((lap) => (
