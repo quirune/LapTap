@@ -16,25 +16,25 @@ While timing athletes during track and field practice, I need to keep my eyes on
 
 - Tap to start or resume; tap the upper half to stop and the lower half to record a lap while running.
 - Large stopwatch display with cumulative and split times.
-- Newest-first lap history, scrollable while stopped.
-- Local persistence of the latest result.
+- Newest visible laps on the stopwatch; all laps and previous sessions in the history menu.
+- Local persistence of the latest result and completed sessions.
 - Installable PWA with offline asset caching.
 
 ## Usage
 
 | State | Action | Result |
 | --- | --- | --- |
-| Stopped | Tap outside the lap panel and RESET | Start or resume |
+| Stopped | Tap anywhere except RESET and the top-right history menu | Start or resume |
 | Running | Tap upper half | Stop |
 | Running | Tap lower half | Record lap |
-| Stopped | Scroll lap history | Review laps |
+| Stopped | Open top-right menu | Browse current and previous sessions |
 | Stopped | Tap RESET | Clear current result |
 
 On iPhone or iPad, open the app in Safari and select Share → Add to Home Screen.
 
 ## Implementation
 
-React, TypeScript, Vite, CSS, vite-plugin-pwa and Web Storage API. Timing uses `performance.now()` independently of rendering; `requestAnimationFrame` updates the display. A 300 ms lap-input lock after starting reduces accidental input. Recent sessions are stored locally, but there is no dedicated session browser.
+React, TypeScript, Vite, CSS, vite-plugin-pwa and Web Storage API. Timing uses `performance.now()` independently of rendering; `requestAnimationFrame` updates the display. A 300 ms lap-input lock after starting reduces accidental input. Sessions are stored locally. Stopping and resuming updates the same session until RESET; RESET clears only the active stopwatch.
 
 ## Development
 
@@ -66,10 +66,10 @@ No CSV export, cloud sync or simultaneous timing of multiple athletes. Offline s
 
 ### 特徴・使い方
 
-- 停止中はラップ欄・RESET以外をタップして開始・再開。
+- 停止中はRESET・右上のメニュー以外の画面全体（ラップ欄を含む）をタップして開始・再開。
 - 計測中は上半分で停止、下半分でラップ記録。
-- 累計時間・区間タイムを新しい順に表示。停止中は履歴をスクロール可能。
-- 最新の計測結果を端末内に保存。
+- 計測画面には収まる分のラップを新しい順に表示。右上のメニューから今回・過去の全ラップを閲覧可能。
+- 計測結果を端末内に保存。停止・再開は同じ記録を更新し、RESETを押すと次の計測を開始できる。過去の記録は残る。
 - PWA対応。Safariの共有メニューからホーム画面に追加可能。
 
 ### 技術・設計
@@ -78,7 +78,7 @@ React・TypeScript・Viteを使用。`performance.now()`で経過時間を計算
 
 ### 制限
 
-過去セッション専用の閲覧画面、CSV出力、クラウド同期、複数走者の同時計測は未実装です。端末別のオフライン動作検証結果は未掲載です。
+CSV出力、クラウド同期、複数走者の同時計測は未実装です。端末別のオフライン動作検証結果は未掲載です。
 
 ## License
 
