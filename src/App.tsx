@@ -21,10 +21,12 @@ function HistoryDialog({ history, currentId, storageError, onClose }: {
   onClose: () => void
 }) {
   const dialogRef = useRef<HTMLDialogElement>(null)
+  const titleRef = useRef<HTMLHeadingElement>(null)
 
   useEffect(() => {
     const dialog = dialogRef.current
     dialog?.showModal()
+    titleRef.current?.focus({ preventScroll: true })
     return () => { dialog?.close() }
   }, [])
 
@@ -39,10 +41,10 @@ function HistoryDialog({ history, currentId, storageError, onClose }: {
       }}
     >
       <header className="history-header">
-        <button className="history-back" type="button" autoFocus onClick={onClose}>
+        <button className="history-back" type="button" onClick={onClose}>
           <span aria-hidden="true">‹</span> BACK
         </button>
-        <h1 id="history-title">HISTORY</h1>
+        <h1 id="history-title" ref={titleRef} tabIndex={-1}>HISTORY</h1>
         <span className="history-count">{history.length}</span>
       </header>
       <div className="history-scroll">

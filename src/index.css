@@ -481,3 +481,19 @@ body,
     display: none;
   }
 }
+
+/* No native blue focus outlines; retain an accessible keyboard-only cue. */
+.history-header h1:focus {
+  outline: none;
+}
+
+button:focus,
+.history-summary:focus {
+  outline: none;
+}
+
+button:focus-visible,
+.history-summary:focus-visible {
+  outline: 2px solid #ccc;
+  outline-offset: 2px;
+}
